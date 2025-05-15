@@ -69,6 +69,7 @@ May 13 2025 / 9:00 AM EDT
    * Region(/footprint) selection: 
        * aladin-lite uses STC-S regions because it uses obscore which produces `s\_region`s
        * Tom: recognized that with an s\_region, there is also probably a coordinate (RA/Dec pair).  Should the coord be displayed along with the footprint?  There are use cases for both, but maybe it should be optional. (CDS agrees)
+           * Matthieu created this relate issue: https://github.com/cds-astro/aladin-lite/issues/297 - Provide an option for a catalog to show the source markers, even those "linked" to a shape (/footprint)  
    * Manon: we suggest not using MOCs for regions. You can always turn a MOC into STC-S, but that translation is lossy, so you can't turn an STC-S into a MOC.
        * Thomas: if a user wants to select objects with a MOC, should we do this in python or aladin-lite?
            * Manon: it's better in Aladin-Lite but the feature already exists in MOCpy to do this in python. 
