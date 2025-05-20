@@ -60,15 +60,15 @@ May 13 2025 / 9:00 AM EDT
            * Manon: ipyaladin may not return a wcs attribute when the widget is scrolled offscreen because jupyterlab optimizes widgets rendered in notebooks that are shown offscreen. there's a jupyterlab GH issue open related to this: [https://github.com/jupyterlab/jupyterlab/issues/16630](https://github.com/jupyterlab/jupyterlab/issues/16630). The behavior can already be switched off (see ipyaladin documentation). 
    * Tom: it would be helpful to provide catalog object selections with indices or unique values
        * Manon: maybe the selectSources method should take a list of booleans to specify selected/unselected catalog objects + name of the catalog in Aladin Lite : opened an issue in A-L to support this ([https://github.com/cds-astro/aladin-lite/issues/296)](https://github.com/cds-astro/aladin-lite/issues/296))
-       * Patrick demos catalog object selection with a proof of concept attr: `aladin.select\_table(table, **keys=["column\_name"]**)`, which selects any objects in `table` that have matching values in the catalog's column named `column\_name`
+       * Patrick demos catalog object selection with a proof of concept attr: `aladin.select_table(table, **keys=["column_name"]**)`, which selects any objects in `table` that have matching values in the catalog's column named `column_name`
    * Tom: region selection – astropy `Region`s are not exactly the intended regions on the sky that they claim to be, in general. line segments between vertices are "straight lines", not great circles
        * Thomas + Manon: currently, selections are defined in screen coordinates, because interactively drawn selections are drawn in screen coordinates. But when you add a region via API, it *should* be drawn as defined on the sky, not using screen coordinates.
        * Thomas: we plan to implement an API method for skewer selection
-       * Manon: in the Cobalt API proposal on GH you suggested `get\_selection`, but this already exists under a different name in ipyaladin. the other two features don't exist yet (and they would be welcome additions) 
+       * Manon: in the Cobalt API proposal on GH you suggested `get_selection`, but this already exists under a different name in ipyaladin. the other two features don't exist yet (and they would be welcome additions) 
        * Tom: suggestion to incorporate masking as a part of selection, would involve further work and thought to avoid confusion in API with dual functionality
    * Region(/footprint) selection: 
-       * aladin-lite uses STC-S regions because it uses obscore which produces `s\_region`s
-       * Tom: recognized that with an s\_region, there is also probably a coordinate (RA/Dec pair).  Should the coord be displayed along with the footprint?  There are use cases for both, but maybe it should be optional. (CDS agrees)
+       * aladin-lite uses STC-S regions because it uses obscore which produces `s_region`s
+       * Tom: recognized that with an s_region, there is also probably a coordinate (RA/Dec pair).  Should the coord be displayed along with the footprint?  There are use cases for both, but maybe it should be optional. (CDS agrees)
            * Matthieu created this relate issue: https://github.com/cds-astro/aladin-lite/issues/297 - Provide an option for a catalog to show the source markers, even those "linked" to a shape (/footprint)  
    * Manon: we suggest not using MOCs for regions. You can always turn a MOC into STC-S, but that translation is lossy, so you can't turn an STC-S into a MOC.
        * Thomas: if a user wants to select objects with a MOC, should we do this in python or aladin-lite?
